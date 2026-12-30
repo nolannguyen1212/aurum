@@ -19,7 +19,7 @@ interface Slide {
 const slides: Slide[] = [
   {
     eyebrow: "Fine Dining",
-    title: "Lumière",
+    title: "Aurum",
     body: "Modern European cuisine crafted with seasonal ingredients, served in an atmosphere of quiet elegance.",
     ctaLabel: "View Menu",
     ctaTo: "/menu",
@@ -35,7 +35,7 @@ const slides: Slide[] = [
   },
   {
     eyebrow: "Join Us",
-    title: "An Evening at Lumière",
+    title: "An Evening at Aurum",
     body: "Private dining, weekend tables, or a quiet dinner for two — we recommend booking ahead.",
     ctaLabel: "Reserve a Table",
     image: "https://images.unsplash.com/photo-1760533536461-714a23877e2d?w=1600&h=900&fit=crop&auto=format&q=80",

@@ -177,7 +177,7 @@ export const NavBar = () => {
             onClick={() => navigate("/")}
             sx={{ cursor: "pointer", letterSpacing: "0.04em" }}
           >
-            Lumière
+            Aurum
           </Typography>
         </Box>
 

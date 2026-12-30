@@ -5,9 +5,9 @@ import LocationOnIcon from "@mui/icons-material/LocationOn";
 import PhoneIcon from "@mui/icons-material/Phone";
 
 const details = [
-  { Icon: LocationOnIcon, label: "Address", value: "24 Rue de la Lumière, Paris 75008" },
+  { Icon: LocationOnIcon, label: "Address", value: "24 Market Street, Paris 75008" },
   { Icon: PhoneIcon, label: "Phone", value: "+33 1 40 00 00 00" },
-  { Icon: EmailIcon, label: "Email", value: "reservations@lumiere-restaurant.com" },
+  { Icon: EmailIcon, label: "Email", value: "aurum-restaurant@gmail.com" },
   { Icon: AccessTimeIcon, label: "Hours", value: "Tue–Sun, 6:00 PM – 11:00 PM" },
 ];
 

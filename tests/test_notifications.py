@@ -3,7 +3,7 @@ from django.test import TransactionTestCase
 from rest_framework_simplejwt.tokens import RefreshToken
 
 from authen.models import User
-from lumiere.asgi import application
+from aurum.asgi import application
 from menu.models import Order
 from notifications.models import Notification
 from notifications.services import notify_user

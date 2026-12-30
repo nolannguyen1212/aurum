@@ -3,7 +3,7 @@ import { Box, Container, Divider, Typography } from "@mui/material";
 const sections = [
   {
     title: "Our Story",
-    body: "Lumière opened its doors with a simple idea: that modern European cooking, built on honest seasonal ingredients, deserves a room as considered as the food. Every plate that leaves our kitchen is meant to feel personal, not performative.",
+    body: "Aurum opened its doors with a simple idea: that modern European cooking, built on honest seasonal ingredients, deserves a room as considered as the food. Every plate that leaves our kitchen is meant to feel personal, not performative.",
   },
   {
     title: "The Chef",
@@ -11,11 +11,11 @@ const sections = [
   },
   {
     title: "Careers",
-    body: "We're always glad to hear from people who care about craft, whether in the kitchen or the dining room. Send a note and a bit about yourself to careers@lumiere-restaurant.com.",
+    body: "We're always glad to hear from people who care about craft, whether in the kitchen or the dining room. Send a note and a bit about yourself to aurum-restaurant@gmail.com.",
   },
   {
     title: "Press",
-    body: "For interviews, features, or photography requests, reach our team at press@lumiere-restaurant.com.",
+    body: "For interviews, features, or photography requests, reach our team at aurum-restaurant@gmail.com.",
   },
 ];
 
@@ -25,7 +25,7 @@ export const About = () => (
       About
     </Typography>
     <Typography variant="h3" sx={{ mb: 4 }}>
-      About Lumière
+      About Aurum
     </Typography>
     {sections.map((section, index) => (
       <Box key={section.title} sx={{ mb: index < sections.length - 1 ? 5 : 0 }}>

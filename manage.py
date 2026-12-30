@@ -8,7 +8,7 @@ load_dotenv()
 
 
 def main():
-    from lumiere.environment import settings_module
+    from aurum.environment import settings_module
 
     os.environ.setdefault("DJANGO_SETTINGS_MODULE", settings_module())
     try:

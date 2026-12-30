@@ -1,5 +1,3 @@
-import os
-
 from .base import *  # noqa: F403
 
 DEBUG = True
@@ -15,10 +13,3 @@ CSRF_TRUSTED_ORIGINS = CSRF_TRUSTED_ORIGINS or [
     "http://localhost:8000",
     "http://127.0.0.1:8000",
 ]
-
-DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.sqlite3",
-        "NAME": os.getenv("DATABASE_NAME") or DATA_DIR / "db.sqlite3",  # noqa: F405
-    }
-}

@@ -25,9 +25,9 @@ const GridContactInfo = ({ Icon, content }: GridContactInfoProps) => (
 
 export const ContactInfo = () => (
   <Grid container spacing={1} sx={{ alignItems: "center", color: "grey.400" }}>
-    <GridContactInfo Icon={LocationOnIcon} content="24 Rue de la Lumière, Paris 75008" />
+    <GridContactInfo Icon={LocationOnIcon} content="24 Market Street, Paris 75008" />
     <GridContactInfo Icon={PhoneIcon} content="+33 1 40 00 00 00" />
-    <GridContactInfo Icon={EmailIcon} content="reservations@lumiere-restaurant.com" />
+    <GridContactInfo Icon={EmailIcon} content="aurum-restaurant@gmail.com" />
     <GridContactInfo Icon={AccessTimeIcon} content="Tue–Sun, 6:00 PM – 11:00 PM" />
   </Grid>
 );

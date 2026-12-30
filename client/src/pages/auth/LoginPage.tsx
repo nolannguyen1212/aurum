@@ -46,7 +46,7 @@ export const LoginPage = () => {
     <AuthLayout
       eyebrow="Fine Dining"
       title="Welcome back"
-      quote="Sign in to manage your reservations, favorite dishes, and past orders at Lumière."
+      quote="Sign in to manage your reservations, favorite dishes, and past orders at Aurum."
     >
       <Typography variant="overline" color="secondary.dark">
         Account

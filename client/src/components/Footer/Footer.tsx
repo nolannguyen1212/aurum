@@ -71,7 +71,7 @@ export const Footer = () => {
         <Divider sx={{ borderColor: "rgba(255,255,255,0.12)", my: 4 }} />
         <Typography variant="body2" sx={{ color: "grey.400" }}>
           <MuiLink component={Link} to="/" underline="hover" sx={{ color: "inherit", fontWeight: 700 }}>
-            Lumière
+            Aurum
           </MuiLink>{" "}
           &copy; {currentYear}. All rights reserved.
         </Typography>
