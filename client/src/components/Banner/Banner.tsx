@@ -18,9 +18,9 @@ interface Slide {
 
 const slides: Slide[] = [
   {
-    eyebrow: "Fine Dining",
+    eyebrow: "Grill House",
     title: "Aurum",
-    body: "Modern European cuisine crafted with seasonal ingredients, served in an atmosphere of quiet elegance.",
+    body: "Steaks, lamb, and slow-smoked barbecue cooked over open flame, served in an atmosphere of quiet elegance.",
     ctaLabel: "View Menu",
     ctaTo: "/menu",
     image: "https://images.unsplash.com/photo-1651440204216-548382747b40?w=1600&h=900&fit=crop&auto=format&q=80",
@@ -28,7 +28,7 @@ const slides: Slide[] = [
   {
     eyebrow: "For the Table",
     title: "Tasting Menu for Two",
-    body: "Five courses built around what's best this week, with wine pairing suggestions. A shared evening, done properly.",
+    body: "Five courses built around the best cuts of the week, with wine pairing suggestions. A shared evening, done properly.",
     ctaLabel: "View Combos & Set Menus",
     ctaTo: categoryPath("Combos & Set Menus"),
     image: "https://images.unsplash.com/photo-1663530761401-15eefb544889?w=1600&h=900&fit=crop&auto=format&q=80",

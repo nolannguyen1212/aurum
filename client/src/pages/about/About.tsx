@@ -3,11 +3,11 @@ import { Box, Container, Divider, Typography } from "@mui/material";
 const sections = [
   {
     title: "Our Story",
-    body: "Aurum opened its doors with a simple idea: that modern European cooking, built on honest seasonal ingredients, deserves a room as considered as the food. Every plate that leaves our kitchen is meant to feel personal, not performative.",
+    body: "Aurum opened its doors with a simple idea: that meat cooked over real fire, with nothing to hide behind, deserves a room as considered as the food. Every cut that leaves our grill is meant to feel personal, not performative.",
   },
   {
     title: "The Chef",
-    body: "Our kitchen is led by a chef trained in classical French technique who spent a decade cooking across Paris and Lyon before bringing that discipline home. The menu changes with the seasons, but the standard for what leaves the pass never does.",
+    body: "Our kitchen is led by a chef trained in classical French technique who spent a decade cooking over open fire, from Paris to Buenos Aires, before bringing that discipline home. The cuts change with the season, but the standard for what leaves the grill never does.",
   },
   {
     title: "Careers",

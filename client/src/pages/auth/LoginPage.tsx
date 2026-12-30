@@ -44,7 +44,7 @@ export const LoginPage = () => {
 
   return (
     <AuthLayout
-      eyebrow="Fine Dining"
+      eyebrow="Grill House"
       title="Welcome back"
       quote="Sign in to manage your reservations, favorite dishes, and past orders at Aurum."
     >

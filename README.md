@@ -1,6 +1,6 @@
 # Aurum
 
-Restaurant ordering platform. Django (DRF + Channels) backend, React SPA frontend, Stripe checkout, real-time notifications.
+Grill house ordering platform. Django (DRF + Channels) backend, React SPA frontend, Stripe checkout, real-time notifications.
 
 Live demo: https://aurum-czbd.onrender.com
 
