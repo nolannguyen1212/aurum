@@ -1,8 +1,10 @@
 name: execute tests
 run-name: tests execution
 on:
+  push:
+    branches: [dev]
   pull_request:
-    branches: [master, dev]
+    branches: [dev]
 jobs:
   run_tests:
     runs-on: ubuntu-latest
