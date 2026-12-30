@@ -6,4 +6,4 @@ python manage.py seed_menu
 python manage.py ensure_superuser
 python manage.py collectstatic --noinput
 
-exec daphne -b 0.0.0.0 -p 8080 aurum.asgi:application
+exec daphne -b 0.0.0.0 -p "${PORT:-8080}" aurum.asgi:application

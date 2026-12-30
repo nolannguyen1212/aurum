@@ -8,8 +8,6 @@ services:
     envVars:
       - key: ENVIRONMENT
         value: production
-      - key: PORT
-        value: "8080"
       - key: SECRET_KEY
         generateValue: true
       - key: ALLOWED_HOSTS
