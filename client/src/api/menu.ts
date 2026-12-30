@@ -3,6 +3,7 @@ import { MenuItem, Paginated } from "../type";
 
 export interface MenuQuery {
   page?: number;
+  pageSize?: number;
   isChefSpecial?: boolean;
   category?: string;
   name?: string;
@@ -11,6 +12,7 @@ export interface MenuQuery {
 export const fetchMenuItems = (query: MenuQuery) => {
   const params = new URLSearchParams();
   if (query.page) params.set("page", String(query.page));
+  if (query.pageSize) params.set("page_size", String(query.pageSize));
   if (query.isChefSpecial) params.set("is_chef_special", "true");
   if (query.category) params.set("category", query.category);
   if (query.name) params.set("name", query.name);

@@ -1,7 +1,9 @@
 export const MENU_CATEGORIES = [
+  "From the Grill",
+  "BBQ & Smoke",
   "Appetizers",
-  "Soups & Salads",
   "Main Courses",
+  "Soups & Salads",
   "Desserts",
   "Beverages",
   "Combos & Set Menus",

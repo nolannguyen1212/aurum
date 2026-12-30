@@ -1,6 +1,6 @@
-import { Chip, Container, Stack, Typography } from "@mui/material";
+import { Chip, Container, Stack } from "@mui/material";
 import { useNavigate, useParams } from "react-router-dom";
-import { MenuGrid } from "../../components/MenuGrid/MenuGrid";
+import { MenuBook } from "../../components/MenuBook/MenuBook";
 import { categoryPath, MENU_CATEGORIES } from "../../constants/menuCategories";
 import { useSearch } from "../../hooks/useSearch";
 
@@ -11,9 +11,6 @@ export const Menu = () => {
 
   return (
     <Container maxWidth="lg" sx={{ py: { xs: 3, sm: 5 } }}>
-      <Typography variant="h4" sx={{ mb: 3, textAlign: "center" }}>
-        {category ?? "Our Menu"}
-      </Typography>
       <Stack direction="row" spacing={1} sx={{ flexWrap: "wrap", justifyContent: "center", mb: 4, rowGap: 1 }}>
         <Chip
           label="All"
@@ -31,7 +28,7 @@ export const Menu = () => {
           />
         ))}
       </Stack>
-      <MenuGrid pageSize={15} category={category} name={searchParams} />
+      <MenuBook category={category} name={searchParams} />
     </Container>
   );
 };

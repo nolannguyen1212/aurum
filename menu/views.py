@@ -26,6 +26,8 @@ from .serializers import (
 
 class MenuItemPagination(PageNumberPagination):
     page_size = settings.PAGINATION_PAGE_SIZE
+    page_size_query_param = "page_size"
+    max_page_size = 200
 
 
 class ChefSpecialPagination(PageNumberPagination):
