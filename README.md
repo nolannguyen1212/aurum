@@ -2,6 +2,8 @@
 
 Restaurant ordering platform. Django (DRF + Channels) backend, React SPA frontend, Stripe checkout, real-time notifications.
 
+Live demo: https://aurum-czbd.onrender.com
+
 ![Architecture](docs/architecture.svg)
 
 Runs as a single container on one node. Data (SQLite database and uploaded media) lives in the `/data` volume.
