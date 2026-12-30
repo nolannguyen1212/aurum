@@ -36,6 +36,14 @@ class MenuItemTest(AuthenticatedAPITestCase):
         response = self.client.get("/api/menu")
         self.assertEqual(response.status_code, 200)
 
+    def test_page_size_query_param_returns_whole_menu(self):
+        for index in range(20):
+            MenuItem.objects.create(name=f"extra_{index}", price=1)
+        response = self.client.get("/api/menu?page_size=100")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(len(response.data["results"]), 21)
+        MenuItem.objects.filter(name__startswith="extra_").delete()
+
     def test_get_all_menu_items(self):
         response = self.client.get("/api/menu")
         self.assertEqual(response.status_code, 200)
@@ -78,6 +86,23 @@ class SeedMenuTest(AuthenticatedAPITestCase):
 
         call_command("seed_menu")
         count = MenuItem.objects.count()
-        self.assertGreater(count, 0)
+        self.assertGreaterEqual(count, 40)
         call_command("seed_menu")
         self.assertEqual(MenuItem.objects.count(), count)
+
+    def test_seed_items_all_have_images(self):
+        from django.core.management import call_command
+
+        call_command("seed_menu")
+        self.assertFalse(MenuItem.objects.filter(image_upload_url="").exists())
+
+    def test_seed_creates_single_demo_user_who_can_login(self):
+        from django.core.management import call_command
+
+        from authen.models import User
+
+        call_command("seed_menu")
+        call_command("seed_menu")
+        self.assertEqual(User.objects.filter(email="demo@gmail.com").count(), 1)
+        response = self.client.post("/api/users/login", {"email": "demo@gmail.com", "password": "password"})
+        self.assertEqual(response.status_code, 200)
