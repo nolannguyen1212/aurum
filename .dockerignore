@@ -10,7 +10,9 @@ README.md
 __pycache__
 *.pyc
 .git
-db.sqlite3
+db.sqlite3*
+media
+/data
 staticfiles
 
 # frontend (rebuilt in the frontend-builder stage)

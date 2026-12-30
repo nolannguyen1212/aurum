@@ -1,10 +1,9 @@
-#!/usr/bin/env bash
-
+#!/bin/sh
 set -e
 
-python manage.py makemigrations
-python manage.py migrate
+python manage.py migrate --noinput
 python manage.py seed_menu
 python manage.py ensure_superuser
 python manage.py collectstatic --noinput
-daphne -b 0.0.0.0 -p 8080 lumiere.asgi:application
+
+exec daphne -b 0.0.0.0 -p 8080 aurum.asgi:application

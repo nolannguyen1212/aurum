@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 430" width="1680" height="430" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<defs>
+<marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5b9bff"/></marker>
+<marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9aa0b4"/></marker>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f0685a"/></marker>
+</defs>
+<rect width="1680" height="430" fill="#1b1c2a"/>
+<rect x="40" y="150" width="370" height="160" rx="14" fill="#171824" stroke="#6b6f85" stroke-width="1.4" stroke-dasharray="6 5"/>
+<text x="225.0" y="174" fill="#d7d9e6" font-size="13" text-anchor="middle">Edge</text>
+<rect x="440" y="24" width="450" height="386" rx="14" fill="#171824" stroke="#6b6f85" stroke-width="1.4" stroke-dasharray="6 5"/>
+<text x="665.0" y="48" fill="#d7d9e6" font-size="13" text-anchor="middle">App node · single container</text>
+<rect x="930" y="24" width="290" height="386" rx="14" fill="#171824" stroke="#6b6f85" stroke-width="1.4" stroke-dasharray="6 5"/>
+<text x="1075.0" y="48" fill="#d7d9e6" font-size="13" text-anchor="middle">Data volume · /data</text>
+<rect x="1330" y="150" width="310" height="160" rx="14" fill="#171824" stroke="#6b6f85" stroke-width="1.4" stroke-dasharray="6 5"/>
+<text x="1485.0" y="174" fill="#d7d9e6" font-size="13" text-anchor="middle">External</text>
+<rect x="70" y="180" width="140" height="95" rx="9" fill="#10121f" stroke="#7c86a8" stroke-width="1.5"/>
+<g transform="translate(140.0,218)"><rect x="-24" y="-18" width="48" height="31" rx="3" fill="#202638" stroke="#cdd3e8" stroke-width="2"/><path d="M-32 18H32L26 13H-26z" fill="#cdd3e8"/><path d="M-14 6L8 -12" stroke="#5b9bff" stroke-width="2"/></g>
+<text x="140.0" y="253" fill="#fff" font-size="11.5" font-weight="700" text-anchor="middle">Browser</text>
+<text x="140.0" y="266" fill="#fff" font-size="11.5" font-weight="700" text-anchor="middle">React SPA</text>
+<rect x="240" y="180" width="140" height="95" rx="9" fill="#10121f" stroke="#7c86a8" stroke-width="1.5"/>
+<g transform="translate(310.0,218)"><g stroke="#cdd3e8" stroke-width="2" fill="#2a3a78"><path d="M0 -14L-18 12M0 -14L18 12M-18 12H18" fill="none"/><circle cx="0" cy="-14" r="8"/><circle cx="-18" cy="12" r="8"/><circle cx="18" cy="12" r="8"/></g></g>
+<text x="310.0" y="253" fill="#fff" font-size="11.5" font-weight="700" text-anchor="middle">Reverse proxy</text>
+<text x="310.0" y="266" fill="#fff" font-size="11.5" font-weight="700" text-anchor="middle">(optional, TLS)</text>
+<rect x="465" y="180" width="140" height="95" rx="9" fill="#1b2a52" stroke="#5b9bff" stroke-width="1.5"/>
+<g transform="translate(535.0,218)"><rect x="-26" y="-20" width="52" height="40" rx="8" fill="#2f5fd0"/><text x="0" y="5" fill="#fff" font-size="15" font-weight="800" text-anchor="middle">ASGI</text></g>
+<text x="535.0" y="253" fill="#fff" font-size="11.5" font-weight="700" text-anchor="middle">Daphne</text>
+<text x="535.0" y="266" fill="#fff" font-size="11.5" font-weight="700" text-anchor="middle">ASGI server</text>
+<rect x="700" y="62" width="160" height="95" rx="9" fill="#0f2e22" stroke="#3fbf8a" stroke-width="1.5"/>
+<g transform="translate(780.0,100)"><rect x="-26" y="-20" width="52" height="40" rx="8" fill="#1f8f63"/><text x="0" y="5" fill="#fff" font-size="15" font-weight="800" text-anchor="middle">DRF</text></g>
+<text x="780.0" y="135" fill="#fff" font-size="11.5" font-weight="700" text-anchor="middle">DRF REST API</text>
+<text x="780.0" y="148" fill="#fff" font-size="11.5" font-weight="700" text-anchor="middle">authen · menu · payment</text>
+<rect x="700" y="181" width="160" height="95" rx="9" fill="#0f2e22" stroke="#3fbf8a" stroke-width="1.5"/>
+<g transform="translate(780.0,219)"><rect x="-26" y="-20" width="52" height="40" rx="8" fill="#1f8f63"/><text x="0" y="5" fill="#fff" font-size="15" font-weight="800" text-anchor="middle">WS</text></g>
+<text x="780.0" y="254" fill="#fff" font-size="11.5" font-weight="700" text-anchor="middle">Channels</text>
+<text x="780.0" y="267" fill="#fff" font-size="11.5" font-weight="700" text-anchor="middle">WebSocket consumer</text>
+<rect x="700" y="300" width="160" height="95" rx="9" fill="#0f2e22" stroke="#3fbf8a" stroke-width="1.5"/>
+<g transform="translate(780.0,338)"><path d="M-17 -20H8L19 -9V20H-17z" fill="#1f6f8b" stroke="#8fd6f0" stroke-width="2" stroke-linejoin="round"/><path d="M8 -20V-9H19" fill="none" stroke="#8fd6f0" stroke-width="2"/><path d="M-9 0H11M-9 8H11" stroke="#8fd6f0" stroke-width="2"/></g>
+<text x="780.0" y="373" fill="#fff" font-size="11.5" font-weight="700" text-anchor="middle">WhiteNoise</text>
+<text x="780.0" y="386" fill="#fff" font-size="11.5" font-weight="700" text-anchor="middle">SPA + media</text>
+<rect x="1010" y="62" width="150" height="95" rx="9" fill="#0f2438" stroke="#4aa3e0" stroke-width="1.5"/>
+<g transform="translate(1085.0,100)"><path d="M-22 -16V16C-22 25 22 25 22 16V-16" fill="#1d5f93" stroke="#8cc8f2" stroke-width="2"/><ellipse cx="0" cy="-16" rx="22" ry="8" fill="#1d5f93" stroke="#8cc8f2" stroke-width="2"/><path d="M-22 0C-22 9 22 9 22 0" fill="none" stroke="#8cc8f2" stroke-width="1.5"/></g>
+<text x="1085.0" y="135" fill="#fff" font-size="11.5" font-weight="700" text-anchor="middle">SQLite (WAL)</text>
+<text x="1085.0" y="148" fill="#fff" font-size="11.5" font-weight="700" text-anchor="middle">db.sqlite3</text>
+<rect x="1010" y="181" width="150" height="95" rx="9" fill="#3a0f12" stroke="#f0685a" stroke-width="1.5" stroke-dasharray="5 4"/>
+<g transform="translate(1085.0,219)"><path d="M-22 -16V16C-22 25 22 25 22 16V-16" fill="#a22d27" stroke="#ff9a8e" stroke-width="2"/><ellipse cx="0" cy="-16" rx="22" ry="8" fill="#a22d27" stroke="#ff9a8e" stroke-width="2"/><path d="M-22 0C-22 9 22 9 22 0" fill="none" stroke="#ff9a8e" stroke-width="1.5"/></g>
+<text x="1085.0" y="254" fill="#fff" font-size="11.5" font-weight="700" text-anchor="middle">Channel layer</text>
+<text x="1085.0" y="267" fill="#fff" font-size="11.5" font-weight="700" text-anchor="middle">(in-memory)</text>
+<rect x="1010" y="300" width="150" height="95" rx="9" fill="#3a2a0a" stroke="#e0a53a" stroke-width="1.5"/>
+<g transform="translate(1085.0,338)"><path d="M-26 -14H-8L-2 -7H26V18H-26z" fill="#c98a1b" stroke="#ffd37a" stroke-width="2" stroke-linejoin="round"/><path d="M-26 -3H26" stroke="#ffd37a" stroke-width="1.5"/></g>
+<text x="1085.0" y="373" fill="#fff" font-size="11.5" font-weight="700" text-anchor="middle">Uploaded media</text>
+<text x="1085.0" y="386" fill="#fff" font-size="11.5" font-weight="700" text-anchor="middle">/data/media</text>
+<rect x="1415" y="180" width="140" height="95" rx="9" fill="#241a52" stroke="#8c78f0" stroke-width="1.5"/>
+<g transform="translate(1485.0,218)"><rect x="-26" y="-20" width="52" height="40" rx="8" fill="#635bff"/><text x="0" y="5" fill="#fff" font-size="24" font-weight="800" text-anchor="middle">S</text></g>
+<text x="1485.0" y="253" fill="#fff" font-size="11.5" font-weight="700" text-anchor="middle">Stripe API</text>
+<text x="1485.0" y="266" fill="#fff" font-size="11.5" font-weight="700" text-anchor="middle">PaymentIntents</text>
+<path d="M200 227H236" fill="none" stroke="#5b9bff" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#ab)"/>
+<path d="M380 227H461" fill="none" stroke="#5b9bff" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#ab)"/>
+<path d="M595 215H648V109H696" fill="none" stroke="#9aa0b4" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#ag)"/>
+<path d="M595 227H696" fill="none" stroke="#9aa0b4" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#ag)"/>
+<path d="M595 239H648V347H696" fill="none" stroke="#9aa0b4" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#ag)"/>
+<path d="M865 109H1006" fill="none" stroke="#9aa0b4" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#ag)"/>
+<path d="M865 347H1006" fill="none" stroke="#9aa0b4" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#ag)"/>
+<path d="M865 228H1006" fill="none" stroke="#f0685a" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#ar)" marker-start="url(#ar)"/>
+<path d="M865 130H905V205H1006" fill="none" stroke="#f0685a" stroke-width="1.6" stroke-dasharray="6 5" stroke-linejoin="round" marker-end="url(#ar)"/>
+<path d="M780 62V10H1275V227H1411" fill="none" stroke="#9aa0b4" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#ag)"/>
+<text x="900" y="270" fill="#f0685a" font-size="10" text-anchor="middle" opacity="0"> </text>
+<text x="905" y="104" fill="#f0685a" font-size="10" text-anchor="start" transform="rotate(-90 905 104)"></text>
+</svg>

@@ -12,10 +12,10 @@ RUN npm run build
 
 
 FROM python:3.14-alpine
-LABEL author=vietanhhd03@gmail.com
-
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
+ENV ENVIRONMENT=production
+ENV DATA_DIR=/data
 
 WORKDIR /app/
 
@@ -39,5 +39,6 @@ RUN chmod u+x docker-entrypoint.sh
 
 ENV PATH="/app/.venv/bin:$PATH"
 
+VOLUME /data
 EXPOSE 8080
 ENTRYPOINT ["sh", "docker-entrypoint.sh"]

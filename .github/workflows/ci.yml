@@ -2,7 +2,7 @@ name: execute tests
 run-name: tests execution
 on:
   pull_request:
-    branches: [master]
+    branches: [master, dev]
 jobs:
   run_tests:
     runs-on: ubuntu-latest

@@ -1,0 +1,15 @@
+services:
+  app:
+    build:
+      context: .
+      args:
+        VITE_STRIPE_PK: ${STRIPE_PUBLISHABLE_KEY}
+    env_file: .env
+    ports:
+      - "8080:8080"
+    volumes:
+      - aurum-data:/data
+    restart: unless-stopped
+
+volumes:
+  aurum-data:
