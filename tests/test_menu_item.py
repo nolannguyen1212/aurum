@@ -70,3 +70,14 @@ class MenuItemTest(AuthenticatedAPITestCase):
         response = self.client.post("/api/menu", data=self.payload_test_menu_item)
 
         self.assertEqual(response.status_code, 201)
+
+
+class SeedMenuTest(AuthenticatedAPITestCase):
+    def test_seed_runs_once(self):
+        from django.core.management import call_command
+
+        call_command("seed_menu")
+        count = MenuItem.objects.count()
+        self.assertGreater(count, 0)
+        call_command("seed_menu")
+        self.assertEqual(MenuItem.objects.count(), count)

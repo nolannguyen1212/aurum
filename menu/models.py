@@ -30,7 +30,7 @@ class MenuItem(models.Model):
         ordering = ["created_at"]
 
     def __str__(self) -> str:
-        return self.name
+        return self.name or str(self.id)
 
     @property
     def image_url(self):
@@ -74,6 +74,8 @@ class OrderItem(models.Model):
 
     @property
     def get_total(self):
+        if self.menu_item is None or not self.quantity:
+            return 0
         return self.menu_item.price * self.quantity
 
 

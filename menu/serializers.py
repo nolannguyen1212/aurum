@@ -43,11 +43,11 @@ class OrderItemSerializer(serializers.ModelSerializer):
 
     @extend_schema_field(OpenApiTypes.STR)
     def get_name(self, obj):
-        return obj.menu_item.name
+        return obj.menu_item.name if obj.menu_item else None
 
     @extend_schema_field(OpenApiTypes.FLOAT)
     def get_unit_price(self, obj):
-        return obj.menu_item.price
+        return obj.menu_item.price if obj.menu_item else 0
 
     @extend_schema_field(OpenApiTypes.FLOAT)
     def get_total_price(self, obj):
@@ -55,7 +55,7 @@ class OrderItemSerializer(serializers.ModelSerializer):
 
     @extend_schema_field(OpenApiTypes.STR)
     def get_image_upload_url(self, obj):
-        return obj.menu_item.image_upload_url
+        return obj.menu_item.image_upload_url if obj.menu_item else None
 
 
 class OrderSerializer(serializers.ModelSerializer):

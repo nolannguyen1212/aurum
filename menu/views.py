@@ -133,10 +133,11 @@ class OrderViewset(viewsets.ViewSet):
         )
 
     def put(self, request):
-        try:
-            order = Order.objects.get(user=request.user, complete=False)
-        except Order.DoesNotExist:
+        order = Order.objects.filter(user=request.user, complete=False).first()
+        if order is None:
             return Response({"error": "No pending order to complete!"}, status=404)
+        if not order.orderitem_set.exists():
+            return Response({"error": "Your order is empty!"}, status=400)
         order.complete = True
         order.save(update_fields=["complete"])
         notify_user(request.user, f"Your order #{short_id(order.id)} has been placed!", kind="order", order=order)
@@ -144,7 +145,7 @@ class OrderViewset(viewsets.ViewSet):
 
     @extend_schema(
         parameters=[
-            OpenApiParameter(name="user_id", type=OpenApiTypes.INT, location=OpenApiParameter.PATH)
+            OpenApiParameter(name="user_id", type=OpenApiTypes.UUID, location=OpenApiParameter.PATH)
         ]
     )
     def get_by_userid(self, request, user_id):
@@ -153,11 +154,16 @@ class OrderViewset(viewsets.ViewSet):
         return Response({"orders": serializer.data}, status=200)
 
 
+def get_pending_order(user):
+    order = Order.objects.filter(user=user, complete=False).first()
+    return order or Order.objects.create(user=user, complete=False)
+
+
 class OrderItemView(APIView):
     serializer_class = OrderItemSerializer
 
     def get(self, request):
-        order, _ = Order.objects.get_or_create(user=request.user, complete=False)
+        order = get_pending_order(request.user)
         order_items = OrderItem.objects.filter(order=order)
         serializer = OrderItemSerializer(order_items, many=True)
         return Response({"order_items": serializer.data})
@@ -169,7 +175,7 @@ class OrderItemView(APIView):
         except MenuItem.DoesNotExist:
             return Response({"error": "No such menu item!"}, status=404)
 
-        order, _ = Order.objects.get_or_create(user=request.user, complete=False)
+        order = get_pending_order(request.user)
         order_item, created = OrderItem.objects.get_or_create(
             order=order, menu_item=menu_item, defaults={"quantity": 1}
         )
@@ -181,23 +187,31 @@ class OrderItemView(APIView):
 
     def put(self, request):
         order_item_id = request.data.get("id")
-        quantity = request.data.get("quantity")
-
         try:
-            if quantity:
-                order_item = OrderItem.objects.get(id=order_item_id)
-                order_item.quantity = quantity
-                order_item.save(update_fields=["quantity"])
-            else:
-                OrderItem.objects.filter(id=order_item_id).delete()
-        except OrderItem.DoesNotExist:
+            quantity = int(request.data.get("quantity") or 0)
+        except (TypeError, ValueError):
+            return Response({"error": "Quantity must be a number!"}, status=400)
+        if quantity < 0:
+            return Response({"error": "Quantity can't be negative!"}, status=400)
+
+        order_items = OrderItem.objects.filter(
+            id=order_item_id, order__user=request.user, order__complete=False
+        )
+        if not order_items.exists():
             return Response({"message": "There is no such item!"}, status=404)
+
+        if quantity:
+            order_items.update(quantity=quantity)
+        else:
+            order_items.delete()
 
         return Response({"message": "Update item quantity successfully!"}, status=200)
 
     def delete(self, request):
         order_item_id = request.data.get("id")
-        deleted, _ = OrderItem.objects.filter(id=order_item_id).delete()
+        deleted, _ = OrderItem.objects.filter(
+            id=order_item_id, order__user=request.user, order__complete=False
+        ).delete()
         if not deleted:
             return Response({"error": "No such order item!"}, status=404)
         return Response({"message": "Successfully removed order item!"}, status=200)

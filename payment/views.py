@@ -36,14 +36,19 @@ class PaymentView(APIView):
 
         order = get_object_or_404(Order, id=serializer.validated_data["order_id"], user=request.user)
         amount = order.get_cart_total
+        if amount <= 0:
+            return Response(
+                PaymentFailedSerializer({"error": "Your cart is empty."}).data,
+                status=status.HTTP_400_BAD_REQUEST,
+            )
 
         try:
             intent = stripe.PaymentIntent.create(
-                amount=int(amount * 100),
+                amount=int(round(amount * 100)),
                 currency="usd",
                 automatic_payment_methods={"enabled": True},
             )
-        except stripe.error.StripeError as error:
+        except stripe.StripeError as error:
             return Response(
                 PaymentFailedSerializer({"error": str(error)}).data,
                 status=status.HTTP_502_BAD_GATEWAY,

@@ -1,4 +1,5 @@
 from django.core.management.base import BaseCommand
+from django.db import transaction
 
 from menu.models import MenuItem
 
@@ -199,29 +200,23 @@ MENU_ITEMS = [
 
 
 class Command(BaseCommand):
-    help = "Seed (or refresh) the menu with a sample fine-dining menu."
+    help = "Seed the sample menu once. Does nothing if the menu already has items."
 
+    @transaction.atomic
     def handle(self, *args, **options):
-        created_count = 0
-        updated_count = 0
-        for item in MENU_ITEMS:
-            name = item["name"]
-            _, created = MenuItem.objects.update_or_create(
-                name=name,
-                defaults={
-                    "category": item["category"],
-                    "price": item["price"],
-                    "is_chef_special": item.get("is_chef_special", False),
-                    "description": item["description"],
-                    "image_upload_url": item.get("image_upload_url", ""),
-                    "available": True,
-                },
-            )
-            if created:
-                created_count += 1
-            else:
-                updated_count += 1
+        if MenuItem.objects.exists():
+            self.stdout.write("Menu already seeded, skipping.")
+            return
 
-        self.stdout.write(
-            self.style.SUCCESS(f"Seeded {created_count} new and refreshed {updated_count} existing menu item(s).")
+        MenuItem.objects.bulk_create(
+            MenuItem(
+                name=item["name"],
+                category=item["category"],
+                price=item["price"],
+                is_chef_special=item.get("is_chef_special", False),
+                description=item["description"],
+                image_upload_url=item.get("image_upload_url", ""),
+            )
+            for item in MENU_ITEMS
         )
+        self.stdout.write(self.style.SUCCESS(f"Seeded {len(MENU_ITEMS)} menu items."))

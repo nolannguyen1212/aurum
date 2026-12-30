@@ -8,7 +8,7 @@ import { NotificationContext } from "./notification-context";
 const RECONNECT_DELAY_MS = 3000;
 
 const socketUrl = (token: string) => {
-  const apiRoot = import.meta.env.VITE_API_ROOT as string;
+  const apiRoot = (import.meta.env.VITE_API_ROOT as string | undefined) || window.location.origin;
   const wsRoot = apiRoot.replace(/^http/, "ws");
   return `${wsRoot}/ws/notifications/?token=${token}`;
 };
